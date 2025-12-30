@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Todo App</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<div class="wrapper">
+
+    <div th:replace="~{register::header}"></div>
+
+    <div class="container login-container">
+        <h1>Login</h1>
+
+        <!-- Registration başarılı olduktan sonra login e redirect edilirken eklenen flash attribute -->
+        <div th:if="${successMessage}" class="flash-alert flash-alert-success">
+            <h2 th:text="${successMessage}"></h2>
+        </div>
+
+        <!-- param.success ve param.logout gibi kullanım senaryoları da vardır -->
+        <!-- param.error url deki request param dır.: http://localhost:8080/login?error -->
+        <!-- Spring Security başarısız login denemelerinde otomatik olarak URL'e ?error ekler -->
+        <div th:if="${param.error}" class="flash-alert flash-alert-danger">
+            Invalid username or password. Please try again.
+        </div>
+
+        <form action="/login" method="post">
+
+            <label for="username">Username or Email:</label>
+            <input type="text" id="username" name="username"  placeholder="Enter your username or email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="btn btn-login">Continue</button>
+
+            <div class="error-message" th:if="${param.error}">
+                Invalid username or password, please try again.
+            </div>
+        </form>
+        <p>Don't have an account? <a th:href="@{/register}">Register</a></p>
+    </div>
+
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+
+</div>
+</body>
+</html>

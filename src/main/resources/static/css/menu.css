@@ -1,0 +1,114 @@
+.sidebar{
+    width: 120px;
+    position: fixed;
+    top: 0;
+    left:-200px;
+    background-color: #004733;
+    height: 100%;
+    padding-top: 20px;
+    transition: left 0.3s;
+    z-index: 100;
+    overflow: auto;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li a{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    padding: 20px;
+    text-decoration: none;
+    font-size: 16px;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* belirtilen property lerin herhangi bir değişimdeki(hover,media query vb) geçiş efektini belirtiyoruz */
+}
+
+.sidebar ul li a img{
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.sidebar ul li a p{
+    margin:0;
+    font-size: 14px;
+    transition: font-size 0.3s ease, font-weight 0.3s ease;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a:active{
+    background-color: #FFA500;
+    color: #000000;
+}
+
+.sidebar ul li a:hover img, /* a nın üzerine gelindiğinde image ve a aktif olduğunda image */
+.sidebar ul li a:active img{
+    transform: scale(0.8);/* smooth bir transition için yukarıda img de transition belirledik transform property si için */
+}
+
+/* a:hover ve a:active durumlarında iken p yi seçip propertysini değiştiriyoruz  */
+.sidebar ul li a:hover p,
+.sidebar ul li a:active p{
+    font-size:18px;
+    font-weight: bold;
+}
+
+.menu-icon {
+    display: block;
+    cursor: pointer;
+    font-size: 30px;
+    color:#FF9C05;
+    z-index: 101;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+}
+
+/* Sidebar open state */
+.sidebar.open{ /* class="sidebar open" ı seçer */
+    left:0;
+}
+
+/* Change the icon color when menu is open */
+.sidebar.open ~ .menu-icon{ /* sibling selector */
+    color: white;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+
+    .menu-icon{
+        display: block;
+    }
+    .sidebar ul li a{
+        padding: 15px;
+    }
+    .sidebar ul li a img{
+        width: 40px;
+        height: 40px;
+    }
+    .sidebar ul li a p{
+        font-size: 12px;
+    }
+
+    /* Add :active state for mobile tap interaction */
+    .sidebar ul li a:active {
+        background-color: #FFA500;
+        color: #000000;
+    }
+    .sidebar ul li a:active img{
+        transform: scale(0.8);
+    }
+    .sidebar ul li a:active p{
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+}
+
